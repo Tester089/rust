@@ -20,7 +20,20 @@ fn main() {
             s2.push(c);
         }
 
-        println!("{:?}", s1);
-        println!("{:?}", s2);
+        let len1 = s1.len();
+        let len2 = s2.len();
+
+        let mut dp = vec![vec![0; len2 + 1]; len1 + 1];
+
+        for i in 0..=len1 {
+            dp[i][0] = i;
+        }
+        for j in 0..len2 {
+            dp[0][j] = j;
+        }
+
+        for i in 0..=len1 {
+            println!("{:?}", dp[i]);
+        }
     }
 }
