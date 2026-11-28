@@ -20,3 +20,7 @@ path = "ads/dp/gvozdiki.rs"
 [[bin]]
 name = "ferza_v_ugl"
 path = "ads/dp/ferza_v_ugl.rs"
+
+[[bin]]
+name = "Levinshtain_distance"
+path = "ads/dp/Levinshtain_distance.rs"
