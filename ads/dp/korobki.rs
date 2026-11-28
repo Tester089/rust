@@ -1,75 +1,68 @@
-// В Rust слово "Box" уже занято языком, поэтому назовем нашу структуру "Korobka".
-// Эта строчка #[derive(Debug)] нужна, чтобы коробку можно было красиво напечатать через {:?}
-#[derive(Debug)]
-struct Korobka {
-    width: i32,  // ширина
-    length: i32, // длина
-    height: i32, // высота
-}
+use std::io;
 
 fn main() {
-    // 1. Создаем вектор (список) наших коробок.
-    // Слово "mut" означает, что мы сможем изменять этот вектор (нам нужно будет его отсортировать).
-    let mut boxes = vec![
-        Korobka { width: 4, length: 6, height: 7 },
-        Korobka { width: 1, length: 2, height: 3 },
-        Korobka { width: 4, length: 5, height: 6 },
-        Korobka { width: 10, length: 12, height: 32 },
-    ];
+    let mut input = String::new();
+    io::stdin().read_line(&mut input).unwrap();
+    let n: usize = input.trim().parse().unwrap();
 
-    // 2. Сортируем коробки по ширине от меньшей к большей.
-    // |b| b.width — это микро-функция, которая говорит: "сортируй, глядя на ширину".
-    // Пока не вникай в синтаксис |b|, просто знай, что это выстраивает коробки по росту.
-    boxes.sort_by_key(|b| b.width);
+    let mut w = vec![0; n];
+    let mut l = vec![0; n];
+    let mut h = vec![0; n];
 
-    // Выведем отсортированные коробки.
-    // Значок {:?} как раз использует тот самый #[derive(Debug)] с самого верха!
-    println!("Отсортированные коробки: {:?}", boxes);
-
-    // Узнаем, сколько всего коробок (в нашем случае 4)
-    let n = boxes.len();
-
-    // 3. СОЗДАЕМ ВЕКТОР ДЛЯ ДИНАМИЧЕСКОГО ПРОГРАММИРОВАНИЯ (ДП)
-    // В dp[i] будет храниться максимальная высота башни, если коробка `i` — в самом низу.
-    // Сначала заполняем вектор нулями. Запись vec![0; n] значит "создай вектор из n нулей".
-    let mut dp = vec![0; n];
-
-    // Изначально максимальная высота для каждой коробки — это просто её собственная высота
-    // (башня из одной коробки).
     for i in 0..n {
-        dp[i] = boxes[i].height;
+        let mut line = String::new();
+        io::stdin().read_line(&mut line).unwrap();
+
+        let mut nums = Vec::new();
+        for word in line.split_whitespace() {
+            let num: i32 = word.parse().unwrap();
+            nums.push(num);
+        }
+
+        w[i] = nums[0];
+        l[i] = nums[1];
+        h[i] = nums[2];
     }
 
-    // 4. САМА СУТЬ ДИНАМИЧЕСКОГО ПРОГРАММИРОВАНИЯ
-    // Мы берем коробку `i` (нижнюю) и пытаемся поставить на нее коробку `j` (верхнюю).
+    for _i in 0..n {
+        for j in 0..n - 1 {
+            if w[j] > w[j + 1] {
+                let temp_w = w[j];
+                w[j] = w[j + 1];
+                w[j + 1] = temp_w;
+
+                let temp_l = l[j];
+                l[j] = l[j + 1];
+                l[j + 1] = temp_l;
+
+                let temp_h = h[j];
+                h[j] = h[j + 1];
+                h[j + 1] = temp_h;
+            }
+        }
+    }
+
+    let mut dp = vec![0; n];
+    for i in 0..n {
+        dp[i] = h[i];
+    }
+
     for i in 1..n {
         for j in 0..i {
-            // Проверяем, поместится ли коробка `j` НА коробку `i`
-            if boxes[j].width < boxes[i].width && boxes[j].length < boxes[i].length {
-
-                // Считаем новую возможную высоту:
-                // лучшая башня на коробке `j` + высота самой коробки `i`
-                let new_height = dp[j] + boxes[i].height;
-
-                // Если новая высота больше той, что мы уже записали для `i`, обновляем рекорд!
-                if new_height > dp[i] {
-                    dp[i] = new_height;
+            if w[j] < w[i] && l[j] < l[i] {
+                if dp[j] + h[i] > dp[i] {
+                    dp[i] = dp[j] + h[i];
                 }
             }
         }
     }
 
-    // Посмотрим, какие максимальные высоты у нас получились для каждой коробки
-    println!("Массив ДП (высоты башен): {:?}", dp);
-
-    // 5. Ищем самый большой результат в векторе dp
-    let mut max_tower_height = 0;
-    for height in dp {
-        if height > max_tower_height {
-            max_tower_height = height;
+    let mut ans = 0;
+    for i in 0..n {
+        if dp[i] > ans {
+            ans = dp[i];
         }
     }
 
-    // Выводим финальный ответ. Обычные числа выводятся просто через {}
-    println!("Максимальная высота башни: {}", max_tower_height);
+    println!("{}", ans);
 }

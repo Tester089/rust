@@ -12,3 +12,11 @@ path = "ads/dp/korobki.rs"
 [[bin]]
 name = "rukzak"
 path = "ads/dp/rukzak.rs"
+
+[[bin]]
+name = "gvozdiki"
+path = "ads/dp/gvozdiki.rs"
+
+[[bin]]
+name = "ferza_v_ugl"
+path = "ads/dp/ferza_v_ugl.rs"
