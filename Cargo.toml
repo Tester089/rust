@@ -1,0 +1,14 @@
+[package]
+name = "rust"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[[bin]]
+name = "korobki"
+path = "ads/dp/korobki.rs"
+
+[[bin]]
+name = "rukzak"
+path = "ads/dp/rukzak.rs"
