@@ -39,8 +39,8 @@ fn main() {
         }
     }
 
-    println!("This desk:");
-    for i in 0..n {
-        println!("{:?}", dp[i]);
-    }
+    //
+
+    let answer = if dp[n - 1][m - 1] == 1 { "1" } else { "2" };
+    println!("{}", answer);
 }
