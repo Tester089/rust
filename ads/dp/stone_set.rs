@@ -5,20 +5,6 @@ fn rand(seed: u64) -> u64 {
     (seed * 19937 + 12345) % 2147483647
 }
 
-// fn main() {
-//     let mut seed = SystemTime::now()
-//         .duration_since(UNIX_EPOCH)
-//         .unwrap()
-//         .subsec_nanos() as u64;
-//     println!("This seed: {}", seed);
-//     let n = 5;
-//     for _i in 0..10 {
-//         seed = rand(seed);
-//         let idx = (seed as usize) % n;
-//         println!("rand. value: {}, stone index: {}", seed, idx);
-//     }
-// }
-
 fn main() {
     let mut input = String::new();
     io::stdin().read_line(&mut input).unwrap();
@@ -38,6 +24,9 @@ fn main() {
         }
     }
 
+    w.sort_unstable();
+    w.reverse();
+
     let mut sum1 = 0;
     let mut sum2 = 0;
     let mut picked = vec![1; n];
@@ -51,10 +40,15 @@ fn main() {
         }
     }
 
-    let mut best_ans = sum1;
-    let mut temperature: f64 = 1000.0;
+    let mut best_ans = (sum1 - sum2).abs();
+    let min_possible = (sum1 + sum2) % 2;
+    let mut temperature: f64 = 20.0;
 
     for _step in 0..10000000 {
+        if best_ans <= min_possible {
+            break;
+        }
+
         seed = rand(seed);
         let idx1 = (seed as usize) % n;
         seed = rand(seed);
@@ -70,12 +64,15 @@ fn main() {
             new_sum2 -= w[idx1];
         }
 
-        if _step % 2 == 0 && idx1 != idx2 {
-            new_sum1 -= w[idx2];
-            new_sum2 += w[idx2];
-        } else {
-            new_sum1 += w[idx2];
-            new_sum2 -= w[idx2];
+        let do_swap = _step % 2 == 0 && picked[idx1] != picked[idx2];
+        if do_swap {
+            if picked[idx2] == 1 {
+                new_sum1 -= w[idx2];
+                new_sum2 += w[idx2];
+            } else {
+                new_sum1 += w[idx2];
+                new_sum2 -= w[idx2];
+            }
         }
 
         let cur_diff = (sum1 - sum2).abs();
@@ -83,28 +80,24 @@ fn main() {
 
         if new_diff < best_ans {
             best_ans = new_diff;
-            if best_ans == 0 {
-                break;
-            }
         }
 
         seed = rand(seed);
         let rnd = (seed % 100000) as f64 / 100000.0;
-        let prob = (((cur_diff - new_diff) * w[idx1]) as f64 / (400.0 * temperature)).exp();
+        let prob = ((cur_diff - new_diff) as f64 / temperature).exp();
 
         if new_diff <= cur_diff || rnd < prob {
             sum1 = new_sum1;
             sum2 = new_sum2;
             picked[idx1] = if picked[idx1] == 1 { 2 } else { 1 };
-            if _step % 2 == 0 && idx1 != idx2 {
+            if do_swap {
                 picked[idx2] = if picked[idx2] == 1 { 2 } else { 1 };
             }
-
-            // println!("Upgrade! diff={}", new_diff);
         }
-        temperature *= 0.9999;
+
+        temperature *= 0.99995;
         if temperature < 0.01 {
-            temperature = 5000.0;
+            temperature = 5.0;
         }
     }
 
