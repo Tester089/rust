@@ -28,3 +28,11 @@ path = "ads/dp/Levinshtain_distance.rs"
 [[bin]]
 name = "stone_set"
 path = "ads/dp/stone_set.rs"
+
+[[bin]]
+name = "longest_subsequence"
+path = "ads/dp/longes_subsequence.rs"
+
+[[bin]]
+name = "ATM"
+path = "ads/dp/ATM.rs"
