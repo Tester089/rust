@@ -36,3 +36,11 @@ path = "ads/dp/longes_subsequence.rs"
 [[bin]]
 name = "ATM"
 path = "ads/dp/ATM.rs"
+
+[[bin]]
+name = "longest_palindrom"
+path = "ads/dp/longest_palindrom.rs"
+
+[[bin]]
+name = "bag_for_all_segments"
+path = "ads/dp/bag_for_all_segments.rs"
