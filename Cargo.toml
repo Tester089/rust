@@ -44,3 +44,23 @@ path = "ads/dp/longest_palindrom.rs"
 [[bin]]
 name = "bag_for_all_segments"
 path = "ads/dp/bag_for_all_segments.rs"
+
+[[bin]]
+name = "longest_piloobraznaya_subsequence"
+path = "ads/dp/longest_piloobraznaya_subsequence.rs"
+
+[[bin]]
+name = "power_of_experemental_machine_with_weights"
+path = "ads/dp/power_of_experemental_machine_with_weights.rs"
+
+[[bin]]
+name = "robot_and_minimum_number_of_coins"
+path = "ads/dp/robot_and_minimum_number_of_coins.rs"
+
+[[bin]]
+name = "Hoffmans_codes"
+path = "ads/dp/Hoffmans_codes.rs"
+
+[[bin]]
+name = "donat_in_favorit_game"
+path = "ads/dp/donat_in_favorit_game.rs"
